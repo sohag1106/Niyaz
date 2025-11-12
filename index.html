@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niyaz International | Premium Facility Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Professional Color Scheme */
+        :root {
+            --primary-pink: #d63384;
+            --dark-pink: #a61e4d;
+            --light-pink: #f8d7da;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #6c757d;
+            --black: #212529;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title p {
+            color: var(--dark-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-pink);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-pink);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: var(--dark-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(214, 51, 132, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-pink);
+            color: var(--primary-pink);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-pink);
+            color: var(--white);
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 8px;
+            background: var(--primary-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            width: 50px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-pink);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-pink);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-pink);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--black);
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background: var(--black);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .contact-info a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .contact-info a:hover {
+            color: var(--light-pink);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: var(--white);
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            color: var(--light-pink);
+        }
+        
+        /* Slider Section - Replaces Hero Section */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .slider {
+            display: flex;
+            width: 500%;
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        .slide {
+            position: relative;
+            width: 20%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .slide.active .slide-content {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.3s;
+        }
+
+        .slide h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-dot.active {
+            background: var(--white);
+            transform: scale(1.2);
+        }
+
+        .slider-arrows {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .arrow {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .arrow:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+        
+        /* About Section */
+        .about {
+            background: var(--light-gray);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .founder-section {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .founder-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid var(--light-pink);
+        }
+        
+        .founder-quote {
+            font-style: italic;
+            color: var(--dark-gray);
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--light-pink);
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .founder-quote::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-pink);
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-pink);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-pink);
+            font-size: 1.8rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+        
+        .service-card p {
+            color: var(--dark-gray);
+        }
+        
+        /* Staff Section */
+        .staff {
+            background: var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .staff-slider {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .staff-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .staff-card {
+            flex: 0 0 calc(100% / 3);
+            padding: 0 15px;
+            text-align: center;
+        }
+        
+        .staff-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid var(--light-pink);
+        }
+        
+        .staff-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--black);
+        }
+        
+        .staff-position {
+            color: var(--primary-pink);
+            font-weight: 600;
+            display: block;
+        }
+        
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--medium-gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .slider-dot.active {
+            background: var(--primary-pink);
+            transform: scale(1.2);
+        }
+        
+        /* Clients Section */
+        .clients {
+            background: var(--white);
+        }
+        
+        .clients-slider {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+        
+        .clients-track {
+            display: flex;
+            animation: slide 30s linear infinite;
+        }
+        
+        .client-logo {
+            flex: 0 0 auto;
+            width: 200px;
+            margin: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 15px;
+        }
+        
+        .client-logo img {
+            max-width: 100%;
+            max-height: 70px;
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+        
+        .client-logo:hover img {
+            filter: grayscale(0%);
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(rgba(214, 51, 132, 0.9), rgba(166, 30, 77, 0.9)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-text {
+            font-size: 1.2rem;
+        }
+        
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-pink);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            margin-bottom: 5px;
+            color: var(--black);
+        }
+        
+        .contact-details p {
+            color: var(--dark-gray);
+        }
+        
+        .contact-form {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--black);
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-pink);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-pink);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-col p {
+            color: #adb5bd;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-pink);
+            padding-left: 5px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition);
+        }
+        
+        .footer-social a:hover {
+            background: var(--primary-pink);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide h2 {
+                font-size: 2.8rem;
+            }
+            
+            .staff-card {
+                flex: 0 0 calc(100% / 2);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .top-bar-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .slide h2 {
+                font-size: 2.3rem;
+            }
+            
+            .slide p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                margin-bottom: 10px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .staff-card {
+                flex: 0 0 100%;
+            }
+            
+            .arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .slider-container {
+                padding: 150px 0 80px;
+            }
+            
+            .slide h2 {
+                font-size: 2rem;
+            }
+            
+            .service-card, .contact-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <a href="tel:+96812345678"><i class="fas fa-phone"></i> +968-1234-5678</a>
+                    <a href="mailto:info@niyazinternational.com"><i class="fas fa-envelope"></i> info@niyazinternational.com</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="https://scontent.fcgp29-1.fna.fbcdn.net/v/t1.15752-9/576210435_1357110586116350_3050775968478591077_n.png?_nc_cat=106&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeHSU7nnoHQkR3HsH-ZxFqtdOzcIJYLsYLo7NwglguxgunJQxUkxIl1iqVbXQRKgX48UPcQadd3Ot9d92c-t3-lK&_nc_ohc=-_YXTzSSaBIQ7kNvwFE1oe6&_nc_oc=Adn8_z-5QKRhstfGYxDZGlktVB7OETHNWgOkd6pLuM72cctlfZ3IsLgXTxqvfPicA8U&_nc_zt=23&_nc_ht=scontent.fcgp29-1.fna&oh=03_Q7cD3wGWwDeBPoYCmKdG9K2MORvBG-gi_oWlGV1Zf8VNQDBlow&oe=693B8771" alt="Niyaz-International">
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#staff">Our Team</a></li>
+                    <li><a href="#clients">Clients</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Slider Section - Replaces Hero Section -->
+    <div class="slider-container" id="home">
+        <div class="slider">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+                <div class="slide-content">
+                    <h2>Premium Facility Management Solutions</h2>
+                    <p>Delivering excellence in facility management with innovative solutions, reliability, and unmatched customer service for businesses across industries.</p>
+                    <div class="hero-btns">
+                        <a href="#services" class="btn">Our Services</a>
+                        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+                <div class="slide-content">
+                    <h2>Property Maintenance Excellence</h2>
+                    <p>Comprehensive maintenance solutions for all types of properties, ensuring optimal functionality and longevity.</p>
+                    <div class="hero-btns">
+                        <a href="#services" class="btn">Our Services</a>
+                        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://img.freepik.com/free-photo/hvac-engineer-dusting-blower-fan_482257-90845.jpg?semt=ais_hybrid&w=740&q=80');">
+                <div class="slide-content">
+                    <h2>Technical Services Expertise</h2>
+                    <p>Expert technical support, engineering services, and specialized maintenance for complex facility systems.</p>
+                    <div class="hero-btns">
+                        <a href="#services" class="btn">Our Services</a>
+                        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+                <div class="slide-content">
+                    <h2>Environmental Services</h2>
+                    <p>Sustainable and eco-friendly facility management solutions that reduce environmental impact.</p>
+                    <div class="hero-btns">
+                        <a href="#services" class="btn">Our Services</a>
+                        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://www.althabatholding.com/uploads/services/1-5471897.jpeg');">
+                <div class="slide-content">
+                    <h2>Cleaning Services</h2>
+                    <p>Giving YOU a Clean and Safe Environment.</p>
+                    <div class="hero-btns">
+                        <a href="#services" class="btn">Our Services</a>
+                        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide-counter">
+            <span class="current-slide">1</span> / <span class="total-slides">5</span>
+        </div>
+        
+        <div class="slider-arrows">
+            <div class="arrow prev-arrow">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="arrow next-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <div class="slider-nav">
+            <div class="nav-dot active" data-slide="0"></div>
+            <div class="nav-dot" data-slide="1"></div>
+            <div class="nav-dot" data-slide="2"></div>
+            <div class="nav-dot" data-slide="3"></div>
+            <div class="nav-dot" data-slide="4"></div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Niyaz International</h2>
+                <p>With years of industry experience, we've established ourselves as a trusted partner for facility management needs.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Your Trusted Facility Management Partner</h3>
+                    <p>Niyaz International is a premier facility management company dedicated to delivering exceptional services that enhance the operational efficiency and value of your properties. Our comprehensive solutions are tailored to meet the unique requirements of each client.</p>
+                    <p>We combine cutting-edge technology with industry best practices to provide reliable, cost-effective, and sustainable facility management services. Our team of experts is committed to maintaining the highest standards of quality and safety.</p>
+                    <p>From commercial buildings to industrial complexes, we offer end-to-end facility management solutions that ensure your operations run smoothly and efficiently.</p>
+                    <a href="#contact" class="btn">Contact Us Today</a>
+                </div>
+                <div class="founder-section">
+                    <img src="https://scontent.fcgp29-1.fna.fbcdn.net/v/t1.15752-9/508354681_2266335720463941_2491111583563090144_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeGpwyVLPYFFMQOybfdS__sZ6xf5wD_IbhrrF_nAP8huGlkwsg56io9VA4Lmt51Dvj3oSxzOA-UTOErUEoyPYogL&_nc_ohc=3Umb34e_cngQ7kNvwHjF-1_&_nc_oc=AdkfdHoW_7AG3NJ_bDHj2nriJLALuE8s8Hfbx9wvg8rPFDJt6RNBsMHYYhdkkQ3aj6Q&_nc_zt=23&_nc_ht=scontent.fcgp29-1.fna&oh=03_Q7cD3wFdKSjrAgFV4shQ-vGQSveBsietu8Z0__9v0NN1dEg6uQ&oe=6932FDEE" alt="Founder" class="founder-img">
+                    <h3>Sheikh Niyaz</h3>
+                    <p class="title">Founder & CEO</p>
+                    <blockquote class="founder-quote">
+                        "Our vision is to redefine facility management by combining innovative solutions with unwavering commitment to quality and customer satisfaction. We believe in building lasting partnerships with our clients based on trust, reliability, and exceptional service delivery."
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive facility management solutions tailored to your specific needs and requirements.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Property Maintenance</h3>
+                    <p>Comprehensive maintenance solutions for all types of properties, ensuring optimal functionality and longevity.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Technical Services</h3>
+                    <p>Expert technical support, engineering services, and specialized maintenance for complex facility systems.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Environmental Services</h3>
+                    <p>Sustainable and eco-friendly facility management solutions that reduce environmental impact.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Security Services</h3>
+                    <p>Advanced security systems and personnel management to protect your assets and ensure safety.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3>Cleaning Services</h3>
+                    <p>Professional cleaning and sanitation services maintaining the highest standards of hygiene.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Emergency Response</h3>
+                    <p>24/7 emergency maintenance and support services to address urgent facility issues promptly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Section -->
+    <section id="staff" class="staff">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Expert Team</h2>
+                <p>Meet our dedicated professionals who make Niyaz International a leader in facility management.</p>
+            </div>
+            <div class="staff-slider">
+                <div class="staff-track" id="staffTrack">
+                    <div class="staff-card">
+                        <img src="https://scontent.fcgp29-1.fna.fbcdn.net/v/t1.15752-9/508114715_738374938571503_6028241229782128453_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeGzOsUOG2c1oubdbt2qjNuJaTeLdahaR8ZpN4t1qFpHxrLCFZFYcxjOhGqMoCTTpcZbrlWDGGg6Y6uKHVyujoLz&_nc_ohc=hwDDArzz69IQ7kNvwGGheU8&_nc_oc=AdkmIU6BLGypehZpQ7ucQqGg1pL-Rbcp5HHFyh8UarZgydTd193DJsgeMTF_CNl7y4A&_nc_zt=23&_nc_ht=scontent.fcgp29-1.fna&oh=03_Q7cD3wEqT6yi0aGmK51Dc2xiE3CrFwHHxoRtHjS6ZPDBN_-adA&oe=6932E8A1" alt="Operations Manager" class="staff-img">
+                        <div class="staff-info">
+                            <h3>Reazul Hasan</h3>
+                            <span class="staff-position">FM division Head</span>
+                        </div>
+                    </div>
+                    <div class="staff-card">
+                        <img src="https://scontent.fcgp29-1.fna.fbcdn.net/v/t1.15752-9/495270709_1298322851716276_790377527157324163_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeG6C1px4Ke-yEew2BM0W810yjukzkhad7PKO6TOSFp3s-EnFamq1f7Onk08DUUjE9PDZ6N0is6_eXTFqVyfYS15&_nc_ohc=gtzZhk1bW6UQ7kNvwHspHYs&_nc_oc=AdmqhvvtghZ3CTHmzdJCi_Ml-z25-1WX9i0h5DLYv2BLloM5tLTAWQV4g7avblYGgUQ&_nc_zt=23&_nc_ht=scontent.fcgp29-1.fna&oh=03_Q7cD3wGXnrFjDR8QNZ28e1BWBsYmQgDhAj-jmyHNwqjB-C5b2g&oe=693BFB9C" alt="Technical Director" class="staff-img">
+                        <div class="staff-info">
+                            <h3>Sarah Al-Harthy</h3>
+                            <span class="staff-position">Technical Director</span>
+                        </div>
+                    </div>
+                    <div class="staff-card">
+                        <img src="https://media.discordapp.net/attachments/939901935367127040/1438142438194675722/Gemini_Generated_Image_vtem0vtem0vtem0v.png?ex=6915ce04&is=69147c84&hm=54667131747cca0f99fa5e560f042449ce15b56792dfb7405b597150fefb1fa0&=&format=png&quality=lossless&width=562&height=562" alt="Digital Operations Assistant" class="staff-img">
+                        <div class="staff-info">
+                            <h3>Mohammad Sohag</h3>
+                            <span class="staff-position">Digital Operations Assistant</span>
+                        </div>
+                    </div>
+                    <div class="staff-card">
+                        <img src="https://media.discordapp.net/attachments/939901935367127040/1438143043889926206/Shaon.png?ex=6915ce95&is=69147d15&hm=f9a61749a4ab1daf79ec9ee6b659959da5071f36fc237e0750527186c44896eb&=&format=png&quality=lossless" alt="Junior Digital Operations Assistant" class="staff-img">
+                        <div class="staff-info">
+                            <h3>Shahan Shaon</h3>
+                            <span class="staff-position">Junior Digital Operations Assistant</span>
+                        </div>
+                    </div>
+                    <div class="staff-card">
+                        <img src="https://scontent.fcgp29-1.fna.fbcdn.net/v/t1.15752-9/506260613_1778122516470134_5978663710067446733_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeFFhOb4qdYZepPQknIGoztYttbhQRDshJq21uFBEOyEmqIF_htjkwjnU6odI8MoZOVdpLe5wXSEEwHhUErK8bMG&_nc_ohc=D9-jEGl46VAQ7kNvwEwsPxS&_nc_oc=AdmNnQP1u8x5tc6hqOtYxc7Qhdetn_UdaR6v9eawPZX7kRVAzVQ9IRvkkwQIA18env8&_nc_zt=23&_nc_ht=scontent.fcgp29-1.fna&oh=03_Q7cD3wHqKBOdM4rIUJxX5JHf080VOEq-7kPssTBoBM3wzionUQ&oe=6932ED91" alt="Finance Director" class="staff-img">
+                        <div class="staff-info">
+                            <h3>Yousef Al-Balushi</h3>
+                            <span class="staff-position">Finance Director</span>
+                        </div>
+                    </div>
+                    <div class="staff-card">
+                        <img src="https://scontent.fcgp29-1.fna.fbcdn.net/v/t1.15752-9/506260613_1778122516470134_5978663710067446733_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeFFhOb4qdYZepPQknIGoztYttbhQRDshJq21uFBEOyEmqIF_htjkwjnU6odI8MoZOVdpLe5wXSEEwHhUErK8bMG&_nc_ohc=D9-jEGl46VAQ7kNvwEwsPxS&_nc_oc=AdmNnQP1u8x5tc6hqOtYxc7Qhdetn_UdaR6v9eawPZX7kRVAzVQ9IRvkkwQIA18env8&_nc_zt=23&_nc_ht=scontent.fcgp29-1.fna&oh=03_Q7cD3wHqKBOdM4rIUJxX5JHf080VOEq-7kPssTBoBM3wzionUQ&oe=6932ED91" alt="Project Manager" class="staff-img">
+                        <div class="staff-info">
+                            <h3>Noura Al-Riyami</h3>
+                            <span class="staff-position">Project Manager</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-nav" id="sliderNav">
+                    <div class="slider-dot active" data-index="0"></div>
+                    <div class="slider-dot" data-index="1"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-text">Satisfied Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-text">Support Service</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-text">Projects Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-text">Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="clients">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Clients</h2>
+                <p>We're proud to partner with leading organizations across various industries.</p>
+            </div>
+            <div class="clients-slider">
+                <div class="clients-track">
+                    <!-- Client logos will slide automatically -->
+                    <div class="client-logo">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaLCIBPbqurjtaxVM1o_FGZR1oNKjrEAa-QQ&s" alt="Al-Qarar">
+                    </div>
+                    <div class="client-logo">
+                        <img src="https://www.rca.gov.om/rca_oman/templates/rca_oman/assets/images/Oman-Royal-Court-Affairs.png" alt="Royal Court Affairs">
+                    </div>
+                    <div class="client-logo">
+                        <img src="https://salalahgrandmall.com/wp-content/uploads/2024/03/Asset-12-1024x299.png" alt="CuCu HYPERMARKETS">
+                    </div>
+                    <div class="client-logo">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW1QtVY4K34zOOuSQKK3oN5QbbshPieHsneQ&s" alt="Tibiaan Properties">
+                    </div>
+                    <div class="client-logo">
+                        <img src="https://media.licdn.com/dms/image/v2/C4D0BAQHGOLKiemjyGw/company-logo_200_200/company-logo_200_200/0/1631302551723?e=2147483647&v=beta&t=McfNAO-WTlRTSquqjjVxAkBGszQPdreGCqWv4btOHfo" alt="Shaksy Engineering">
+                    </div>
+                    <div class="client-logo">
+                        <img src="https://www.rca.gov.om/rca_oman/templates/rca_oman/assets/images/Oman-Royal-Court-Affairs.png" alt="Royal Court Affairs">
+                    </div>
+                    <div class="client-logo">
+                        <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="SHANFARI MARBLE">
+                    </div>
+                    <div class="client-logo">
+                        <img src="https://pic.stonecontact.com/picture2025/202502/company/157307/companylogo-al-shanfari-marble-co-llc-1-157307-b.jpg" alt="SHANFARI MARBLE">
+                    </div>
+                    <div class="client-logo">
+                        <img src="https://scontent.fcgp29-1.fna.fbcdn.net/v/t1.15752-9/508679828_969143361846427_2711837520750766192_n.png?_nc_cat=100&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeFuDFvBZ2InIW2A-PshZ4h3cX9Wfg2LE2Rxf1Z-DYsTZOmdx6lo46EzDePVEfHTFADvIHtKbmC8ssQP96NsvH1W&_nc_ohc=YFWdOKfFGf8Q7kNvwEUHeaE&_nc_oc=AdlhtlOj-JvP7wnOOkHbGQqhYyAxNzFYf-Ac5T3h0Er2BTfrFmEL3NRv-ono3i3gAbI&_nc_zt=23&_nc_ht=scontent.fcgp29-1.fna&oh=03_Q7cD3wFzkNy7ALC3WhQxW-8yWoMiHIu-xE0GuBNy8wbletVzKA&oe=69330BEA" alt="hamoud al rashidi">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our team to discuss your facility management requirements.</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Our Location</h3>
+                            <p>Azaiba roundabout behind KFC flex gym, Building No.242, 1st floor, Office no 13. P.O Box 1099, Postal Code 130, Azaiba, Muscat.<br>Sultanate of Oman</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone Number</h3>
+                            <p>+968 7969 4446<br>+968 2449 0990</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email Address</h3>
+                            <p>info@niyazinternational.com<br></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Working Hours</h3>
+                            <p>Sunday - Thursday: 8:00 AM - 5:00 PM<br>Friday - Saturday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" class="form-control">
+                                <option value="">Select a service</option>
+                                <option value="property-maintenance">Property Maintenance</option>
+                                <option value="technical-services">Technical Services</option>
+                                <option value="environmental-services">Environmental Services</option>
+                                <option value="security-services">Security Services</option>
+                                <option value="cleaning-services">Cleaning Services</option>
+                                <option value="emergency-response">Emergency Response</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Niyaz International</h3>
+                    <p>Niyaz International L.L.C delivers expert facility management solutions that ensure your space stays clean, safe, and fully functional. Whether it's residential, commercial .</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#staff">Our Team</a></li>
+                        <li><a href="#clients">Our Clients</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Property Maintenance</a></li>
+                        <li><a href="#">Technical Services</a></li>
+                        <li><a href="#">Environmental Services</a></li>
+                        <li><a href="#">Security Services</a></li>
+                        <li><a href="#">Cleaning Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Azaiba roundabout behind KFC flex gym, Building No.242, 1st floor, Office no 13. P.O Box 1099, Postal Code 130, Azaiba, Muscat, Sultanate of Oman.</p>
+                    <p><i class="fas fa-phone"></i>+968 7969 4445 , +968 2449 0990</p>
+                    <p><i class="fas fa-envelope"></i> info@niyazinternational.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Niyaz International LLC. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+        
+        // Staff Slider Functionality
+        const staffTrack = document.getElementById('staffTrack');
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        const totalSlides = 2; // We have 6 staff members, showing 3 at a time = 2 slides
+        
+        function updateSlider() {
+            const slideWidth = 100 / totalSlides;
+            staffTrack.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
+            
+            // Update active dot
+            sliderDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        // Add click events to slider dots
+        sliderDots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                currentSlide = parseInt(this.getAttribute('data-index'));
+                updateSlider();
+            });
+        });
+        
+        // Auto slide every 5 seconds
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }, 5000);
+        
+        // Main Slider Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.querySelector('.slider');
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.nav-dot');
+            const prevBtn = document.querySelector('.prev-arrow');
+            const nextBtn = document.querySelector('.next-arrow');
+            const currentSlide = document.querySelector('.current-slide');
+            const totalSlides = document.querySelector('.total-slides');
+            
+            let slideIndex = 0;
+            const slideCount = slides.length;
+            let slideInterval;
+            
+            // Set total slides count
+            totalSlides.textContent = slideCount;
+            
+            // Initialize first slide
+            updateSlidePosition();
+            
+            // Auto slide function
+            function startSlideShow() {
+                slideInterval = setInterval(() => {
+                    slideIndex = (slideIndex + 1) % slideCount;
+                    updateSlidePosition();
+                }, 5000);
+            }
+            
+            // Stop auto sliding
+            function stopSlideShow() {
+                clearInterval(slideInterval);
+            }
+            
+            // Update slide position and active states
+            function updateSlidePosition() {
+                slider.style.transform = `translateX(-${slideIndex * 20}%)`;
+                
+                // Update active slide
+                slides.forEach((slide, index) => {
+                    slide.classList.toggle('active', index === slideIndex);
+                });
+                
+                // Update active dot
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === slideIndex);
+                });
+                
+                // Update slide counter
+                currentSlide.textContent = slideIndex + 1;
+            }
+            
+            // Next slide function
+            function nextSlide() {
+                slideIndex = (slideIndex + 1) % slideCount;
+                updateSlidePosition();
+            }
+            
+            // Previous slide function
+            function prevSlide() {
+                slideIndex = (slideIndex - 1 + slideCount) % slideCount;
+                updateSlidePosition();
+            }
+            
+            // Event listeners for navigation
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                stopSlideShow();
+                startSlideShow();
+            });
+            
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                stopSlideShow();
+                startSlideShow();
+            });
+            
+            // Dot navigation
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    slideIndex = parseInt(this.getAttribute('data-slide'));
+                    updateSlidePosition();
+                    stopSlideShow();
+                    startSlideShow();
+                });
+            });
+            
+            // Pause on hover
+            slider.addEventListener('mouseenter', stopSlideShow);
+            slider.addEventListener('mouseleave', startSlideShow);
+            
+            // Start the slideshow
+            startSlideShow();
+        });
+    </script>
+</body>
+</html>
